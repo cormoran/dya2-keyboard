@@ -10,11 +10,11 @@ Import the left or right draft with **Import Project** in EasyEDA Pro. The PCB p
 | 24-pin FPC connector | FH34SRJ-24S-0.5SH(50) | [C324726](https://jlcpcb.com/partdetail/C324726) | Economic eligible | 1 | 1 |
 | M2 nut | SMTSOM205BTR | [C5301790](https://jlcpcb.com/partdetail/C5301790) | Economic eligible | 6 | 5 |
 | Addressable RGB LED | SK6812MINI-EA | [C5378731](https://jlcpcb.com/partdetail/C5378731) | Economic eligible | 4 | 4 |
-| Front settings switch | TL3315NF100Q | [C173769](https://jlcpcb.com/partdetail/C173769) | Hand solder, excluded from PCBA | 2 | 2 |
+| Front settings switch | SKQYACE010 | [C262417](https://jlcpcb.com/partdetail/C262417) | Hand solder, excluded from PCBA | 2 | 2 |
 | Touch controller | TTP224C-BSBN | [C2890350](https://jlcpcb.com/partdetail/C2890350) | Economic eligible, limited supply | 1 | 1 |
 | Choc V2 hot-swap socket | CPG135001S30 | [C5333465](https://jlcpcb.com/partdetail/C5333465) | Owner-supplied | 35 | 43 |
 
-The LED uses the reverse-bent EA package. The placements match the existing VDD, GND, DIN and DOUT pads. The two front settings switches on each board use the [E-Switch TL3315NF100Q](https://www.e-switch.com/product/tl3315-series-ultra-low-profile-smt-tactile-switch/?part-number=TL3315NF100Q). The actuator height is 0.55 mm and the nominal operating force is 100 gf (0.98 N). Exclude SWSL1, SWSL2, SWSR1 and SWSR2 from assembly placement exports. The Hirose model aligns to the signal row and both mounting tabs. The routed footprint numbers the signal row in the opposite direction to the LCSC footprint. Check pin 1 against the mating flex before assembly.
+The LED uses the reverse-bent EA package. The placements match the existing VDD, GND, DIN and DOUT pads. The two front settings switches on each board use the [Alps Alpine SKQYACE010](https://tech.alpsalpine.com/j/products/detail/SKQYACE010/). The body measures 6.1 × 3.7 × 2.5 mm, the operating force is 0.98 N and travel is 0.25 mm. The two 2.0 × 1.0 mm lands have 6.0 mm center spacing. Exclude SWSL1, SWSL2, SWSR1 and SWSR2 from assembly placement exports. The Hirose model aligns to the signal row and both mounting tabs. The routed footprint numbers the signal row in the opposite direction to the LCSC footprint. Check pin 1 against the mating flex before assembly.
 
 CL1–CL4 and CR1–CR4 are unpopulated touch-sensitivity options. The generic CSV exporter can still list these parts with the comment `DNP`. The solder jumpers are bare copper features. These positions have no supplier or 3D model assignment. Counts above are PCB placements and include alternative key positions.
 
