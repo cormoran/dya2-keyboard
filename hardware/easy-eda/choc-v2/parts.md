@@ -8,7 +8,7 @@ Import the left or right draft with **Import Project** in EasyEDA Pro. The PCB p
 | 100 Ω resistor | 0805W8F1000T5E | [C17408](https://jlcpcb.com/partdetail/C17408) | Basic | 1 | 1 |
 | P-channel MOSFET | AO3401A | [C15127](https://jlcpcb.com/partdetail/C15127) | Basic | 1 | 1 |
 | 24-pin FPC connector | FH34SRJ-24S-0.5SH(50) | [C324726](https://jlcpcb.com/partdetail/C324726) | Economic eligible | 1 | 1 |
-| M2 nut | SMTSOM205BTR | [C5301790](https://jlcpcb.com/partdetail/C5301790) | Economic eligible | 6 | 5 |
+| M2 nut | SMTSOM205BTR | [C5301790](https://jlcpcb.com/partdetail/C5301790) | Economic eligible | 6 | 4 |
 | Addressable RGB LED | SK6812MINI-EA | [C5378731](https://jlcpcb.com/partdetail/C5378731) | Economic eligible | 4 | 4 |
 | Front settings switch | SKQYACE010 | [C262417](https://jlcpcb.com/partdetail/C262417) | Hand solder, excluded from PCBA | 2 | 2 |
 | Touch controller | TTP224C-BSBN | [C2890350](https://jlcpcb.com/partdetail/C2890350) | Economic eligible, limited supply | 1 | 1 |
@@ -18,7 +18,7 @@ The LED uses the reverse-bent EA package. The placements match the existing VDD,
 
 CL1–CL4 and CR1–CR4 are unpopulated touch-sensitivity options. The generic CSV exporter can still list these parts with the comment `DNP`. The solder jumpers are bare copper features. These positions have no supplier or 3D model assignment. Counts above are PCB placements and include alternative key positions.
 
-The reusable socket footprint in `ChocV2-Socket-No-Third-Pin.epro2` has a 5.1 mm center hole and two 3.0 mm contact holes. The optional 1.5 × 2.0 mm third-pin slot is omitted on both PCBs. The left board retains stabilizer features at SWL19 and SWDL1. All right-board stabilizer openings have been removed. The five right touch contacts remain on their original nets. The second placement previously labeled TR2 is now labeled TR5.
+The reusable socket footprint in `ChocV2-Socket-No-Third-Pin.epro2` has a 5.1 mm center hole and two 3.0 mm contact holes. The optional 1.5 × 2.0 mm third-pin slot is omitted on both PCBs. The left board retains stabilizer features at SWL19 and SWDL1. All right-board stabilizer openings have been removed. The right board has four touch contacts, TR1–TR4. TR2 sits on the opposite side of SWR24 from the socket body, matching the other touch-key pairs. All 43 right sockets mount on the underside.
 
 ![Underside of both boards, rendered from the bound LCSC meshes](lcsc-models-underside.jpg)
 
