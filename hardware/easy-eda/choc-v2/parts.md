@@ -16,9 +16,13 @@ Import the left or right draft with **Import Project** in EasyEDA Pro. The PCB p
 
 The LED uses the reverse-bent EA package. The placements match the existing VDD, GND, DIN and DOUT pads. The tactile switch has a 6.5 mm terminal pitch and a 4.3 mm actuator height. The Hirose model aligns to the signal row and both mounting tabs. The routed footprint numbers the signal row in the opposite direction to the LCSC footprint. Check pin 1 against the mating flex before assembly.
 
-CL1–CL4 and CR1–CR4 are unpopulated touch-sensitivity options. The solder jumpers are bare copper features. These positions have no supplier or 3D model assignment. Counts above are PCB placements and include alternative key positions.
+CL1–CL4 and CR1–CR4 are unpopulated touch-sensitivity options. The generic CSV exporter can still list these parts with the comment `DNP`. The solder jumpers are bare copper features. These positions have no supplier or 3D model assignment. Counts above are PCB placements and include alternative key positions.
 
 The reusable socket footprint in `ChocV2-Socket-No-Third-Pin.epro2` has a 5.1 mm center hole and two 3.0 mm contact holes. The optional 1.5 × 2.0 mm third-pin slot is omitted on both PCBs. The stabilizer slots are separate features.
+
+![Underside of both boards, rendered from the bound LCSC meshes](lcsc-models-underside.jpg)
+
+The underside view is an independent render using the linked meshes and PCB placement transforms.
 
 Assembly class checked on 2026-12-07. The JLCPCB listing for C2890350 reported three units in overseas stock and zero available for presale.
 
