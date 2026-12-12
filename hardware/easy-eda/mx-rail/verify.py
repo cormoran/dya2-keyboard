@@ -44,7 +44,13 @@ def board(name):
             with open(ROOT / (base.name + "-BOM.csv")) as f:
                 bom = [r for row in csv.DictReader(f) for r in row["Designator"].split(",")]
             with open(ROOT / (base.name + "-CPL.csv")) as f:
-                cpl = [row["Designator"] for row in csv.DictReader(f)]
+                placements = list(csv.DictReader(f))
+            cpl = [row["Designator"] for row in placements]
+            assert all(row["Layer"] == "Top" for row in placements)
+            # Rotation is relative to the JLCPCB part model. Check the reviewed choices.
+            for row in placements:
+                if row["Designator"].startswith("U"):
+                    assert float(row["Rotation"]) == {"touch": 270, "io": 0}[name]
             assert sorted(bom) == sorted(cpl) == sorted(set(refs.values()) - {"J2"})
     print(name, sum(map(len, nets.values())), "connected pads,", len(records["VIA"]), "vias")
     return nets
