@@ -9,10 +9,13 @@ import subprocess
 import tempfile
 from zipfile import ZipFile
 
-from build123d import Color, Compound, Pos, Rot, export_step, import_step, scale
+from build123d import Box, Color, Compound, Pos, Rot, export_step, import_step, scale
 
 NAME = "mcu-xiao-nrf52840-plus"
 HERE = Path(__file__).resolve().parent
+THICKNESS = 1.2
+# JL3 is 0.480 above the PCB and the inverted USB tongue is 1.605 below U2.
+ALIGNED_GAP = 0.480 + 1.605
 
 
 def placements(project):
@@ -33,7 +36,10 @@ def placements(project):
     for key, part in components.items():
         fields = attrs[key]
         ref = fields["Designator"]
-        if ref in {"REF**", "JP1", "J4", "J5", "U2"}:
+        if ref in {"REF**", "JP1", "J4", "J5", "J6"}:
+            continue
+        if ref == "U2":
+            yield ref, None, part
             continue
         if part["layerId"] != 1:
             raise ValueError(f"Unexpected bottom placement: {ref}")
@@ -65,6 +71,31 @@ def model_file(cache, uuid):
     return path
 
 
+def xiao_parts(x, y, source, gap):
+    """Seeed XIAO-nRF52840 v15 STEP, face down above the two 7-pin rows."""
+    if gap <= 0:
+        raise ValueError("PCB gap must be positive")
+    face = THICKNESS + gap
+    # Source axes: +X towards USB, +Y out of the component face. Its PCB
+    # centre is (1.803, -6.1114) in XZ, with the component face at Y=1.
+    pose = Pos(x, y, face) * Rot(0, 0, 90) * Rot(-90, 0, 0) * Pos(-1.803, -1, 6.1114)
+    module = pose * import_step(source)
+    module.label = "U2_XIAO_nRF52840_Sense_proxy"
+    yield module
+    for side, dx in (("left", -7.64), ("right", 7.61)):
+        row = []
+        for i in range(-3, 4):
+            # Leave the bores in the insulating strip clear for the pins.
+            hole = Box(0.54, 0.54, gap + 0.2)
+            body = Box(1.9, 2.54, gap) - hole
+            body.color = Color("#242427")
+            row.append(Pos(x + dx, y + i * 2.54, THICKNESS + gap / 2) * body)
+            pin = Box(0.5, 0.5, face + 2.05)
+            pin.color = Color("#D6A64F")
+            row.append(Pos(x + dx, y + i * 2.54, (face + 1.65 - 0.4) / 2) * pin)
+        yield Compound(children=row, label="U2_header_" + side)
+
+
 def build(args):
     parts = []
     with tempfile.TemporaryDirectory() as folder:
@@ -84,12 +115,18 @@ def build(args):
         )
         (board,) = import_step(bare).solids()
     # KiCad board-only export omits copper and mask thickness.
-    board = scale(board, by=(1, 1, 1.6 / board.bounding_box().size.Z))
+    board = scale(board, by=(1, 1, THICKNESS / board.bounding_box().size.Z))
     board.label = "PCB"
-    board.color = Color("#203736")
+    board.color = Color("#111214")
     parts.append(board)
     args.cache.mkdir(parents=True, exist_ok=True)
     for ref, code, p in placements(args.project):
+        if ref == "U2":
+            if args.xiao:
+                parts.extend(
+                    xiao_parts(p["x"] * 0.0254, p["y"] * 0.0254, args.xiao, args.gap)
+                )
+            continue
         a = p["attrs"]
         uuid = a["3D Model"].split("|")[0]
         shape = import_step(model_file(args.cache, uuid))
@@ -101,7 +138,9 @@ def build(args):
             raise ValueError(ref)
         datum = Pos(-mid.X, -mid.Y, -box.min.Z)
         offset = Pos(x * 0.0254, y * 0.0254, z * 0.0254) * Rot(0, 0, rz)
-        placement = Pos(p["x"] * 0.0254, p["y"] * 0.0254, 1.6) * Rot(0, 0, p["angle"])
+        placement = Pos(p["x"] * 0.0254, p["y"] * 0.0254, THICKNESS) * Rot(
+            0, 0, p["angle"]
+        )
         part = placement * offset * datum * shape
         part.label = f"{ref}_{code}"
         parts.append(part)
@@ -124,6 +163,10 @@ if __name__ == "__main__":
         "--kicad",
         default=shutil.which("kicad-cli")
         or "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+    )
+    parser.add_argument("--xiao", type=Path, help="Seeed XIAO-nRF52840 v15 STEP proxy")
+    parser.add_argument(
+        "--gap", type=float, default=ALIGNED_GAP, help="Face-to-face PCB gap in mm"
     )
     parser.add_argument("output", type=Path)
     build(parser.parse_args())
